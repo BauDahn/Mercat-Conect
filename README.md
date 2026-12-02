@@ -6,6 +6,14 @@ Los puestos publican lo que les sobra cada día a precio reducido, los vecinos r
 
 > **DEMO · datos inventados.** Los nombres de mercados son reales; puestos, productos, personas y ventas son ficticios.
 
+## Demo
+
+[![Demo de Mercat-Conect](docs/assets/demo-poster.jpg)](docs/assets/demo.mp4)
+
+*Clic en la imagen para ver el vídeo de la demo (39 s, 1080p @ 60 fps) · [`docs/assets/demo.mp4`](docs/assets/demo.mp4).*
+
+- **Resumen ejecutivo (One-Pager A4):** [`docs/mercat-conect-pitch.pdf`](docs/mercat-conect-pitch.pdf) (fuente editable en [`docs/mercat-conect-pitch.html`](docs/mercat-conect-pitch.html)).
+
 ## Arranque
 
 ```bash

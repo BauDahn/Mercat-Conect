@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mercat-Conect — El excedente del mercado, en tu mesa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ink: #14202b;
+    --ink-2: #3b4956;
+    --ink-muted: #55616d;
+    --dark-surface: #0a3552;
+    --dark-surface-2: #0f4c75;
+    --paper: #f6f8fb;
+    --accent: #0f4c75;
+    --accent-soft: #e0eef7;
+    --accent-on-dark: #f5b82e;
+    --border: rgba(20, 32, 43, 0.11);
+  }
+
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 8.5pt;
+    line-height: 1.44;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--paper);
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: linear-gradient(135deg, var(--dark-surface) 0%, var(--dark-surface-2) 100%);
+    color: #ffffff;
+    padding: 6.2mm 14mm 5.8mm 14mm;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8.3pt;
+    font-weight: 700;
+    margin-bottom: 3.2mm;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 7px;
+    height: 7px;
+    background: var(--accent-on-dark);
+    transform: rotate(45deg);
+    display: inline-block;
+    margin-right: 2px;
+  }
+
+  .brand-sub {
+    color: rgba(255, 255, 255, 0.66);
+    font-weight: 400;
+    margin-left: 3px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 25.5pt;
+    font-weight: 400;
+    line-height: 1.04;
+    margin-bottom: 2.6mm;
+  }
+
+  .hero-title em {
+    color: var(--accent-on-dark);
+    font-style: italic;
+    display: block;
+  }
+
+  .hero-lead {
+    font-size: 8.4pt;
+    line-height: 1.44;
+    color: rgba(255, 255, 255, 0.84);
+    max-width: 164mm;
+  }
+
+  /* ── CONTENIDO LINEAL ── */
+  .content {
+    padding: 4.5mm 14mm 3.5mm 14mm;
+    flex: 1;
+    display: block;
+  }
+
+  .content > section {
+    margin-bottom: 3.3mm;
+  }
+
+  .content > section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 1.3mm;
+  }
+
+  .tag-num {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 6.8pt;
+    font-weight: 700;
+    padding: 0.6mm 2.1mm;
+    border-radius: 99px;
+  }
+
+  .tag-label {
+    font-size: 7.4pt;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  h2 {
+    font-size: 10.8pt;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 2.4mm;
+  }
+
+  /* ── COLUMNAS CON FILETA SUPERIOR ── */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5.5mm;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6.5mm;
+  }
+
+  .col-ruled {
+    border-top: 1.2pt solid var(--accent);
+    padding-top: 2.1mm;
+  }
+
+  .col-ruled h3 {
+    font-size: 8.4pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1mm;
+  }
+
+  .col-ruled p {
+    font-size: 7.8pt;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  .col-ruled strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .col-kicker {
+    font-size: 7.3pt;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.6mm;
+  }
+
+  /* ── BLOQUE VISUAL DE LA UI ── */
+  .preview-band {
+    display: grid;
+    grid-template-columns: 66mm 1fr;
+    gap: 6mm;
+    align-items: center;
+    background: var(--dark-surface);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 3.8mm 4.8mm;
+  }
+
+  .preview-img-wrap {
+    width: 66mm;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #ffffff;
+  }
+
+  .preview-img-wrap img {
+    width: 100%;
+    display: block;
+  }
+
+  .preview-kicker {
+    font-size: 7.3pt;
+    font-weight: 600;
+    color: var(--accent-on-dark);
+    margin-bottom: 1.1mm;
+  }
+
+  .preview-copy h3 {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.2mm;
+    line-height: 1.25;
+  }
+
+  .preview-copy p {
+    font-size: 7.8pt;
+    line-height: 1.42;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .preview-copy strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  /* ── TARJETA FINAL DE NEGOCIO Y ESCALABILIDAD ── */
+  .biz-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3.8mm 5mm;
+  }
+
+  .biz-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6.5mm;
+    margin-top: 1mm;
+  }
+
+  .biz-col p {
+    font-size: 7.8pt;
+    line-height: 1.42;
+    color: var(--ink-2);
+    margin-bottom: 1.9mm;
+  }
+
+  .biz-col p:last-child {
+    margin-bottom: 0;
+  }
+
+  .biz-col strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* ── PIE LIMPIO ── */
+  .footer {
+    padding: 3.2mm 14mm 4mm 14mm;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.3pt;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span>Mercat-Conect</span>
+      <span class="brand-sub">Plataforma pública · Mercados Municipales de València</span>
+    </div>
+    <h1 class="hero-title">
+      El excedente del mercado,
+      <em>en tu mesa y nunca en la basura.</em>
+    </h1>
+    <p class="hero-lead">Conectamos los puestos de los mercados municipales de València con vecinos del barrio para rescatar el excedente diario a precio reducido, con recogida en taquillas refrigeradas y donación automática a entidades sociales.</p>
+  </header>
+
+  <main class="content">
+
+    <section>
+      <div class="section-tag">
+        <span class="tag-num">01</span>
+        <span class="tag-label">El problema</span>
+      </div>
+      <h2>Más de 140.000 toneladas de alimentos se desperdician al año en València y l'Horta</h2>
+      <div class="grid-3">
+        <div class="col-ruled">
+          <h3>Excedente fresco sin salida</h3>
+          <p>Según el informe CSIC-UPV (2025), un <strong>20 % de los alimentos</strong> se pierde o desperdicia en el área metropolitana. Al cierre, muchos puestos pequeños descartan producto en perfecto estado.</p>
+        </div>
+        <div class="col-ruled">
+          <h3>Barreras de frío y comisiones</h3>
+          <p>Las aplicaciones comerciales cobran comisiones elevadas, no garantizan la <strong>cadena de frío</strong> y obligan a horarios rígidos que no encajan con la operativa real de un puesto.</p>
+        </div>
+        <div class="col-ruled">
+          <h3>Sin reparto justo ni datos</h3>
+          <p>Sin control de demanda, pocos acaparan las mejores ofertas. Además, la <strong>Ley 1/2025</strong> insta a las administraciones a fomentar colaboración y recopilar datos reales del desperdicio.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-tag">
+        <span class="tag-num">02</span>
+        <span class="tag-label">La solución</span>
+      </div>
+      <h2>Un circuito vecinal completo: puesto, reserva justa, taquilla y donación</h2>
+      <div class="grid-2">
+        <div class="col-ruled">
+          <div class="col-kicker">Puesto y vecino</div>
+          <h3>Publicación en segundos y compra con puntos</h3>
+          <p>Cada comerciante publica lo que le sobra del día con el <strong>precio que decide</strong>. Los vecinos mayores de edad reservan desde el móvil gastando puntos semanales, repartiendo el género entre más hogares.</p>
+        </div>
+        <div class="col-ruled">
+          <div class="col-kicker">Recogida y cierre solidario</div>
+          <h3>Taquillas refrigeradas y salida social</h3>
+          <p>El puesto deposita el pedido en una <strong>taquilla con temperatura controlada</strong> y el vecino lo retira con un código sin colas. Lo que no se vende antes del cierre pasa automáticamente a entidades sociales.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-band">
+      <div class="preview-img-wrap">
+        <img src="file:///var/home/adrian/Proyectos/mercaconnect/docs/assets/ui-dashboard.png" alt="Interfaz de Mercat-Conect">
+      </div>
+      <div class="preview-copy">
+        <div class="preview-kicker">Interfaz real · Bilingüe (castellano y valenciano)</div>
+        <h3>Escaparate vecinal en vivo, claro y sin intermediarios</h3>
+        <p>Cada vecino consulta ofertas por mercado y cercanía, ahorro inmediato, existencias en directo y su saldo semanal de puntos. Incluye paneles específicos para <strong>puestos</strong>, <strong>taquillas refrigeradas</strong> y <strong>gestión municipal</strong> con métricas de kilos rescatados.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-tag">
+        <span class="tag-num">03</span>
+        <span class="tag-label">Ventaja competitiva</span>
+      </div>
+      <h2>Diseñada como servicio público: segura, equitativa y auditable</h2>
+      <div class="grid-3">
+        <div class="col-ruled">
+          <h3>Reglas dinámicas de equidad</h3>
+          <p>El coste en puntos y el límite por persona se ajustan solos según la demanda y la proximidad del cierre, evitando acaparamiento y maximizando el aprovechamiento.</p>
+        </div>
+        <div class="col-ruled">
+          <h3>Seguridad alimentaria real</h3>
+          <p>Ningún lote se entrega sin control de frío demostrable. Ante una incidencia de temperatura, el sistema bloquea la entrega y reembolsa al comprador de forma automática.</p>
+        </div>
+        <div class="col-ruled">
+          <h3>Privacidad y datos abiertos</h3>
+          <p>Verifica mayoría de edad y cuenta única sin guardar copias del documento de identidad, y publica indicadores transparentes para la toma de decisiones del Ayuntamiento.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="biz-card">
+      <div class="section-tag">
+        <span class="tag-num">04</span>
+        <span class="tag-label">Negocio y escalabilidad</span>
+      </div>
+      <h2 style="margin-bottom:2mm;">Sostenible para los mercados y replicable en cualquier ciudad</h2>
+      <div class="biz-grid">
+        <div class="biz-col">
+          <p><strong>Mercado objetivo.</strong> Red de mercados municipales de València (piloto con Ruzafa, Colón y Benimaclet), escalable a mercados de abastos y comercio local de otras ciudades.</p>
+          <p><strong>Escalado sin fricción.</strong> Preparada para conectar verificación oficial, pasarela de pago con reparto directo a puestos y taquillas físicas reales sin rehacer la plataforma.</p>
+        </div>
+        <div class="biz-col">
+          <p><strong>Modelo de ingresos.</strong> Infraestructura pública municipal o convenio con federaciones de mercados, eliminando comisiones extractivas para el pequeño comerciante.</p>
+          <p><strong>Retorno medible.</strong> Ingresos recuperados para cada puesto, ahorro directo para las familias, cumplimiento de la Ley 1/2025 y toneladas de comida salvadas con trazabilidad.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Mercat-Conect · Fuentes: Informe CSIC-UPV (2025) y Ley 1/2025</span>
+    <span>Resumen ejecutivo de producto</span>
+  </footer>
+
+</div>
+</body>
+</html>
