@@ -5,7 +5,7 @@
 <title>Mercat-Conect — El excedente del mercado, en tu mesa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   @page {
     size: A4;
@@ -19,7 +19,6 @@
   }
 
   :root {
-    --font-display: "Instrument Serif", Georgia, serif;
     --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --ink: #14202b;
     --ink-2: #3b4956;
@@ -57,65 +56,60 @@
   .masthead {
     background: linear-gradient(135deg, var(--dark-surface) 0%, var(--dark-surface-2) 100%);
     color: #ffffff;
-    padding: 6.2mm 14mm 5.8mm 14mm;
+    padding: 6.4mm 14mm 6mm 14mm;
     flex-shrink: 0;
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 8.3pt;
+    gap: 8px;
+    font-size: 8.4pt;
     font-weight: 700;
-    margin-bottom: 3.2mm;
+    margin-bottom: 3.4mm;
     white-space: nowrap;
   }
 
-  .brand-mark {
-    width: 7px;
-    height: 7px;
-    background: var(--accent-on-dark);
-    transform: rotate(45deg);
-    display: inline-block;
-    margin-right: 2px;
+  .brand-sep {
+    color: rgba(255, 255, 255, 0.35);
+    font-weight: 400;
   }
 
   .brand-sub {
-    color: rgba(255, 255, 255, 0.66);
-    font-weight: 400;
-    margin-left: 3px;
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 500;
   }
 
   .hero-title {
-    font-family: var(--font-display);
-    font-size: 25.5pt;
-    font-weight: 400;
-    line-height: 1.04;
-    margin-bottom: 2.6mm;
+    font-family: var(--font-sans);
+    font-size: 21pt;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    margin-bottom: 2.8mm;
   }
 
-  .hero-title em {
+  .hero-title span {
     color: var(--accent-on-dark);
-    font-style: italic;
     display: block;
   }
 
   .hero-lead {
     font-size: 8.4pt;
-    line-height: 1.44;
-    color: rgba(255, 255, 255, 0.84);
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.85);
     max-width: 164mm;
   }
 
   /* ── CONTENIDO LINEAL ── */
   .content {
-    padding: 4.5mm 14mm 3.5mm 14mm;
+    padding: 4.8mm 14mm 3.5mm 14mm;
     flex: 1;
     display: block;
   }
 
   .content > section {
-    margin-bottom: 3.3mm;
+    margin-bottom: 3.6mm;
   }
 
   .content > section:last-child {
@@ -295,13 +289,13 @@
 
   <header class="masthead">
     <div class="brand">
-      <span class="brand-mark"></span>
       <span>Mercat-Conect</span>
-      <span class="brand-sub">Plataforma pública · Mercados Municipales de València</span>
+      <span class="brand-sep">|</span>
+      <span class="brand-sub">Mercados Municipales de València</span>
     </div>
     <h1 class="hero-title">
       El excedente del mercado,
-      <em>en tu mesa y nunca en la basura.</em>
+      <span>en tu mesa y nunca en la basura.</span>
     </h1>
     <p class="hero-lead">Conectamos los puestos de los mercados municipales de València con vecinos del barrio para rescatar el excedente diario a precio reducido, con recogida en taquillas refrigeradas y donación automática a entidades sociales.</p>
   </header>
@@ -317,7 +311,7 @@
       <div class="grid-3">
         <div class="col-ruled">
           <h3>Excedente fresco sin salida</h3>
-          <p>Según el informe CSIC-UPV (2025), un <strong>20 % de los alimentos</strong> se pierde o desperdicia en el área metropolitana. Al cierre, muchos puestos pequeños descartan producto en perfecto estado.</p>
+          <p>Según un informe de CSIC-UPV (2025), un <strong>20 % de los alimentos</strong> se pierde o desperdicia en el área metropolitana. Al cierre, muchos puestos pequeños descartan producto en perfecto estado.</p>
         </div>
         <div class="col-ruled">
           <h3>Barreras de frío y comisiones</h3>
@@ -325,7 +319,7 @@
         </div>
         <div class="col-ruled">
           <h3>Sin reparto justo ni datos</h3>
-          <p>Sin control de demanda, pocos acaparan las mejores ofertas. Además, la <strong>Ley 1/2025</strong> insta a las administraciones a fomentar colaboración y recopilar datos reales del desperdicio.</p>
+          <p>Sin control de demanda, pocos acaparan las mejores ofertas. Además, hoy no existen datos claros por mercado para medir cuánto género se desaprovecha ni cómo reducirlo.</p>
         </div>
       </div>
     </section>
@@ -355,7 +349,7 @@
         <img src="file:///var/home/adrian/Proyectos/mercaconnect/docs/assets/ui-dashboard.png" alt="Interfaz de Mercat-Conect">
       </div>
       <div class="preview-copy">
-        <div class="preview-kicker">Interfaz real · Bilingüe (castellano y valenciano)</div>
+        <div class="preview-kicker">Interfaz real en castellano y valenciano</div>
         <h3>Escaparate vecinal en vivo, claro y sin intermediarios</h3>
         <p>Cada vecino consulta ofertas por mercado y cercanía, ahorro inmediato, existencias en directo y su saldo semanal de puntos. Incluye paneles específicos para <strong>puestos</strong>, <strong>taquillas refrigeradas</strong> y <strong>gestión municipal</strong> con métricas de kilos rescatados.</p>
       </div>
@@ -396,7 +390,7 @@
         </div>
         <div class="biz-col">
           <p><strong>Modelo de ingresos.</strong> Infraestructura pública municipal o convenio con federaciones de mercados, eliminando comisiones extractivas para el pequeño comerciante.</p>
-          <p><strong>Retorno medible.</strong> Ingresos recuperados para cada puesto, ahorro directo para las familias, cumplimiento de la Ley 1/2025 y toneladas de comida salvadas con trazabilidad.</p>
+          <p><strong>Retorno medible.</strong> Ingresos recuperados para cada puesto, ahorro directo para las familias y toneladas de comida salvadas con trazabilidad.</p>
         </div>
       </div>
     </section>
@@ -404,7 +398,7 @@
   </main>
 
   <footer class="footer">
-    <span>Mercat-Conect · Fuentes: Informe CSIC-UPV (2025) y Ley 1/2025</span>
+    <span>Fuente: Informe CSIC-UPV (2025)</span>
     <span>Resumen ejecutivo de producto</span>
   </footer>
 
